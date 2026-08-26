@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duke Ta, backend and systems developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9EAE4;
+    --card:#F3F4EF;
+    --ink:#12161B;
+    --slate:#61696F;
+    --rule:#CBCEC5;
+    --cobalt:#2540E8;
+    --amber:#E9A11B;
+    --display:"Bricolage Grotesque","Helvetica Neue",sans-serif;
+    --body:"IBM Plex Sans","Helvetica Neue",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --rail:180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--slate)}
+
+  /* ---------- nav rail ---------- */
+  .rail{
+    position:fixed;top:0;left:0;width:var(--rail);height:100vh;
+    padding:28px 20px;display:flex;flex-direction:column;justify-content:space-between;
+    border-right:1px solid var(--rule);background:var(--paper);z-index:20;
+  }
+  .mark{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.04em;line-height:1}
+  .rail nav{display:flex;flex-direction:column;gap:10px}
+  .rail nav a{
+    font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+    text-decoration:none;color:var(--slate);width:fit-content;padding-bottom:2px;
+    border-bottom:1px solid transparent;transition:color .15s,border-color .15s;
+  }
+  .rail nav a:hover,.rail nav a:focus-visible{color:var(--ink);border-color:var(--cobalt)}
+  .rail .foot{font-family:var(--mono);font-size:.68rem;color:var(--slate);line-height:1.7}
+
+  .page{margin-left:var(--rail);padding:0 clamp(20px,5vw,72px)}
+  .band{max-width:1000px;padding:clamp(56px,9vh,110px) 0;border-bottom:1px solid var(--rule)}
+  .band:last-of-type{border-bottom:0}
+  .band > .mono{display:block;margin-bottom:26px}
+
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;margin:0 0 28px}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,5vw,64px);align-items:center;
+        min-height:100vh;padding:96px 0 64px;border-bottom:1px solid var(--rule)}
+  h1{
+    font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:.86;
+    font-size:clamp(3.2rem,9.5vw,7rem);margin:14px 0 22px;
+  }
+  h1 em{font-style:normal;color:var(--cobalt)}
+  .thesis{font-size:clamp(1.05rem,1.7vw,1.3rem);max-width:34ch;color:var(--ink);margin:0 0 32px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
+    text-decoration:none;padding:12px 20px;border:1px solid var(--ink);border-radius:2px;
+    transition:background .15s,color .15s;
+  }
+  .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--paper)}
+  .btn.ghost{border-color:var(--rule);color:var(--slate)}
+  .btn.ghost:hover,.btn.ghost:focus-visible{background:transparent;border-color:var(--cobalt);color:var(--cobalt)}
+
+  /* ---------- signature: project graph ---------- */
+  .graph-wrap{position:relative}
+  svg.graph{width:100%;height:auto;display:block;overflow:visible}
+  .edge{stroke:var(--rule);stroke-width:1.4;fill:none;
+        stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+        animation:draw .7s ease forwards;animation-delay:var(--d)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .node{cursor:pointer}
+  .node circle{fill:var(--card);stroke:var(--ink);stroke-width:1.4;
+        transform-box:fill-box;transform-origin:center;
+        opacity:0;animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d)}
+  @keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+  .node text{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
+        fill:var(--slate);opacity:0;animation:fade .5s ease forwards;animation-delay:calc(var(--d) + .15s)}
+  @keyframes fade{to{opacity:1}}
+  .node:hover circle,.node:focus-visible circle{fill:var(--amber);stroke:var(--ink)}
+  .node:hover text,.node:focus-visible text{fill:var(--ink)}
+  .node.hub circle{fill:var(--cobalt);stroke:var(--cobalt)}
+  .node.hub text{fill:var(--paper);font-weight:500}
+  .edge.lit{stroke:var(--cobalt);stroke-width:2.2}
+  .graph-caption{margin-top:14px;max-width:36ch}
+
+  /* ---------- work ---------- */
+  .job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(12px,3vw,40px);
+       padding:26px 0;border-top:1px solid var(--rule)}
+  .job:last-child{border-bottom:1px solid var(--rule)}
+  .job h3{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.015em;margin:0 0 2px}
+  .job .org{color:var(--slate);font-size:.95rem;margin:0 0 12px}
+  .job ul{margin:0;padding-left:18px}
+  .job li{margin-bottom:6px}
+
+  /* ---------- projects ---------- */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .proj{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:24px;
+        transition:border-color .18s,transform .18s}
+  .proj:target,.proj.lit{border-color:var(--cobalt);transform:translateY(-3px)}
+  .proj h3{font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:-.015em;margin:10px 0 8px}
+  .proj p{margin:0 0 16px;font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--slate);
+       border:1px solid var(--rule);border-radius:2px;padding:3px 7px}
+
+  /* ---------- research ---------- */
+  .research{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+  .research p{margin:0 0 14px;max-width:56ch}
+  .papers{border-left:2px solid var(--cobalt);padding-left:18px}
+  .papers div{margin-bottom:16px}
+  .papers strong{font-family:var(--display);font-weight:600;display:block}
+
+  /* ---------- stack ---------- */
+  .stack-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(12px,3vw,40px);
+             padding:16px 0;border-top:1px solid var(--rule)}
+  .stack-row:last-child{border-bottom:1px solid var(--rule)}
+
+  /* ---------- contact ---------- */
+  .contact a.big{
+    font-family:var(--display);font-weight:600;letter-spacing:-.03em;
+    font-size:clamp(1.6rem,5vw,3rem);text-decoration:none;display:inline-block;
+    border-bottom:2px solid var(--rule);transition:border-color .15s,color .15s;
+  }
+  .contact a.big:hover,.contact a.big:focus-visible{color:var(--cobalt);border-color:var(--cobalt)}
+  .elsewhere{display:flex;gap:20px;margin-top:28px;flex-wrap:wrap}
+  .elsewhere a{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .elsewhere a:hover,.elsewhere a:focus-visible{color:var(--ink);border-color:var(--cobalt)}
+  footer{padding:36px 0 48px;max-width:1000px}
+
+  :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+
+  @media (max-width:860px){
+    :root{--rail:0px}
+    .rail{position:static;width:100%;height:auto;flex-direction:row;align-items:center;
+          justify-content:space-between;border-right:0;border-bottom:1px solid var(--rule);padding:14px 20px}
+    .rail nav{flex-direction:row;gap:14px}
+    .rail .foot{display:none}
+    .page{margin-left:0}
+    .hero{grid-template-columns:1fr;min-height:auto;padding:44px 0 56px}
+    .job,.stack-row{grid-template-columns:1fr;gap:8px}
+    .research{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .edge,.node circle,.node text{animation:none;stroke-dashoffset:0;opacity:1}
+    .proj{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<aside class="rail">
+  <div class="mark">DT</div>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="foot">Vancouver<br>BC, Canada</div>
+</aside>
+
+<main class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="mono">Computing Science, SFU 2027 · Open to Fall 2026 co-op</span>
+      <h1>Duke<br><em>Ta</em></h1>
+      <p class="thesis">I work on the parts users never see: APIs, auth, data pipelines, and the graph algorithms underneath them.</p>
+      <div class="actions">
+        <a class="btn" href="#projects">See the work</a>
+        <a class="btn ghost" href="mailto:dmt12@sfu.ca">dmt12@sfu.ca</a>
+      </div>
+    </div>
+
+    <div class="graph-wrap">
+      <svg class="graph" viewBox="0 0 520 400" role="img" aria-label="A node graph linking four projects to a shared stack.">
+        <g id="edges" stroke-linecap="round">
+          <line class="edge" data-for="hub"  x1="260" y1="200" x2="115" y2="95"  style="--len:180;--d:.15s"></line>
+          <line class="edge" data-for="hub"  x1="260" y1="200" x2="425" y2="105" style="--len:190;--d:.25s"></line>
+          <line class="edge" data-for="hub"  x1="260" y1="200" x2="430" y2="290" style="--len:195;--d:.35s"></line>
+          <line class="edge" data-for="hub"  x1="260" y1="200" x2="105" y2="300" style="--len:190;--d:.45s"></line>
+        </g>
+
+        <g class="node hub" style="--d:0s">
+          <circle cx="260" cy="200" r="34"></circle>
+          <text x="260" y="203" text-anchor="middle">Duke</text>
+        </g>
+
+        <g class="node" data-key="api" data-target="#studentclassapi" tabindex="0" role="link" style="--d:.5s">
+          <circle cx="115" cy="95" r="26"></circle>
+          <text x="115" y="98" text-anchor="middle">API</text>
+          <text x="115" y="140" text-anchor="middle">StudentClassApi</text>
+        </g>
+        <g class="node" data-key="pipeline" data-target="#strava" tabindex="0" role="link" style="--d:.6s">
+          <circle cx="425" cy="105" r="26"></circle>
+          <text x="425" y="108" text-anchor="middle">ELT</text>
+          <text x="425" y="150" text-anchor="middle">Strava pipeline</text>
+        </g>
+        <g class="node" data-key="graph" data-target="#pagerank" tabindex="0" role="link" style="--d:.7s">
+          <circle cx="430" cy="290" r="26"></circle>
+          <text x="430" y="293" text-anchor="middle">MPI</text>
+          <text x="430" y="335" text-anchor="middle">Parallel PageRank</text>
+        </g>
+        <g class="node" data-key="systems" data-target="#qa" tabindex="0" role="link" style="--d:.8s">
+          <circle cx="105" cy="300" r="26"></circle>
+          <text x="105" y="303" text-anchor="middle">QA</text>
+          <text x="105" y="345" text-anchor="middle">Test automation</text>
+        </g>
+      </svg>
+      <p class="mono graph-caption">Nodes are things I built. Edges are the stack they share. Tap one to jump to it.</p>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="band" id="work">
+    <span class="mono">Experience</span>
+    <h2>Where I have shipped things</h2>
+
+    <article class="job">
+      <div class="mono">May – Aug 2026</div>
+      <div>
+        <h3>Full-Stack Developer Intern</h3>
+        <p class="org">FPT Americas, remote</p>
+        <ul>
+          <li>Built a course management platform end to end: ASP.NET Core and Entity Framework Core over PostgreSQL, with a React and TypeScript front end.</li>
+          <li>Ran self-hosted Keycloak behind nginx for auth, and wrote middleware to flatten JWT role claims that ASP.NET Core would not map on its own.</li>
+          <li>Migrated the whole stack from Azure to DigitalOcean mid-internship, then rebuilt the CI/CD in GitHub Actions and Docker around it.</li>
+          <li>Documented the architecture in arc42 with Structurizr diagrams so the next person does not have to reverse engineer it.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="mono">Aug – Dec 2025</div>
+      <div>
+        <h3>Exchange semester</h3>
+        <p class="org">Aalto University, Finland</p>
+        <ul>
+          <li>Software quality assurance: black-box and white-box testing on an open source Python project using Robot Framework, Selenium, and Azure DevOps pipelines.</li>
+          <li>Network security: TLS 1.3, WPA3, WireGuard, and post-quantum key exchange, with hands-on packet capture analysis.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="mono">Jun – Aug 2025</div>
+      <div>
+        <h3>Front-End Developer Intern</h3>
+        <p class="org">Harmony ES, Hanoi</p>
+        <ul>
+          <li>Shipped features across three products in a team of seven: a digital menu, a textile management tool, and a digital twin viewer.</li>
+          <li>React, Tailwind, Zustand on the front, Express and PostgreSQL behind it.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="band" id="projects">
+    <span class="mono">Selected projects</span>
+    <h2>Things I built because I wanted them to exist</h2>
+    <div class="projects">
+      <article class="proj" id="studentclassapi">
+        <span class="mono">Full stack</span>
+        <h3>StudentClassApi</h3>
+        <p>Course management for students and instructors, with role-based access handled by Keycloak instead of hand-rolled auth. Deployed on a Droplet behind nginx with automated TLS renewal.</p>
+        <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">EF Core</span><span class="tag">PostgreSQL</span><span class="tag">Keycloak</span><span class="tag">Docker</span></div>
+      </article>
+
+      <article class="proj" id="strava">
+        <span class="mono">Data engineering</span>
+        <h3>Strava ELT pipeline</h3>
+        <p>Pulls my training data from the Strava API into S3 and Redshift on an Airflow schedule, then feeds a Tableau view. The goal is a marathon plan that adapts to what I actually ran, not what I promised to run.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Airflow</span><span class="tag">AWS S3</span><span class="tag">Redshift</span><span class="tag">Tableau</span></div>
+      </article>
+
+      <article class="proj" id="pagerank">
+        <span class="mono">Distributed systems</span>
+        <h3>Parallel PageRank and triangle counting</h3>
+        <p>Graph workloads in C++ parallelised two ways, with pthreads for shared memory and MPI across processes, then measured where the partitioning strategy stopped paying for itself.</p>
+        <div class="tags"><span class="tag">C++</span><span class="tag">MPI</span><span class="tag">pthreads</span></div>
+      </article>
+
+      <article class="proj" id="qa">
+        <span class="mono">Testing</span>
+        <h3>Test automation on git2net</h3>
+        <p>A full test suite for an open source repository mining library, run on a CI pipeline, with coverage reporting that made the untested paths obvious.</p>
+        <div class="tags"><span class="tag">Robot Framework</span><span class="tag">Selenium</span><span class="tag">Azure DevOps</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="band" id="research">
+    <span class="mono">Research interest</span>
+    <h2>Graph pattern mining</h2>
+    <div class="research">
+      <div>
+        <p>I am working toward a research course and thesis on graph pattern mining, where the cost of finding a pattern often has less to do with the graph and more to do with how the pattern is expressed.</p>
+        <p>What pulled me in is that both papers below make the same move: keep the answer identical, change the shape of the work. Morphing a pattern into cheaper equivalents, or rewriting a computation into an equivalent one that fits the machine better, is the kind of optimisation that only shows up if you take the algebra seriously.</p>
+      </div>
+      <div class="papers">
+        <div><strong>Subgraph Morphing</strong><span class="mono">EuroSys 2023</span></div>
+        <div><strong>Geo</strong><span class="mono">OOPSLA 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="band" id="stack">
+    <span class="mono">Stack</span>
+    <h2>What I reach for</h2>
+    <div class="stack-row"><div class="mono">Languages</div><div>C++, C#, Python, TypeScript, Java, SQL</div></div>
+    <div class="stack-row"><div class="mono">Backend</div><div>ASP.NET Core, Entity Framework Core, Express, Spring Boot, PostgreSQL</div></div>
+    <div class="stack-row"><div class="mono">Front end</div><div>React, Svelte, Tailwind, Zustand</div></div>
+    <div class="stack-row"><div class="mono">Infra</div><div>Docker, nginx, GitHub Actions, DigitalOcean, AWS, Keycloak</div></div>
+    <div class="stack-row"><div class="mono">Data</div><div>Airflow, Redshift, pandas, scikit-learn</div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="band contact" id="contact">
+    <span class="mono">Contact</span>
+    <h2>Available for Fall 2026 co-op</h2>
+    <a class="big" href="mailto:dmt12@sfu.ca">dmt12@sfu.ca</a>
+    <div class="elsewhere">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Résumé, PDF</a>
+    </div>
+  </section>
+
+  <footer class="mono">Built by hand. No template.</footer>
+</main>
+
+<script>
+  const edges = Array.from(document.querySelectorAll('.edge'));
+  const nodes = Array.from(document.querySelectorAll('.node[data-key]'));
+
+  function light(key, on){
+    const idx = nodes.findIndex(n => n.dataset.key === key);
+    if (idx > -1 && edges[idx]) edges[idx].classList.toggle('lit', on);
+
+    const cards = {api:'studentclassapi', pipeline:'strava', graph:'pagerank', systems:'qa'};
+    const target = document.getElementById(cards[key]);
+    if (target) target.classList.toggle('lit', on);
+  }
+
+  nodes.forEach(n => {
+    const key = n.dataset.key;
+    const go = () => { const t = document.querySelector(n.dataset.target); if (t) t.scrollIntoView({block:'center'}); };
+    n.addEventListener('mouseenter', () => light(key, true));
+    n.addEventListener('mouseleave', () => light(key, false));
+    n.addEventListener('focus', () => light(key, true));
+    n.addEventListener('blur', () => light(key, false));
+    n.addEventListener('click', go);
+    n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+</script>
+</body>
+</html>

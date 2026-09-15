@@ -113,8 +113,8 @@ const portfolioData = {
       location: "Burnaby, Canada",
       gpa: "3.39",
       highlights: [
-        "CMPT 431 Distributed Systems: parallelised graph workloads in C++ with pthreads and MPI, then measured where the partitioning stopped paying for itself",
-        "CMPT 371 Data Communications and Networking: application through data link layers, Wireshark on live traffic, socket programming in C++",
+        // "CMPT 431 Distributed Systems: parallelised graph workloads in C++ with pthreads and MPI, then measured where the partitioning stopped paying for itself",
+        // "CMPT 371 Data Communications and Networking: application through data link layers, Wireshark on live traffic, socket programming in C++",
       ],
     },
     {

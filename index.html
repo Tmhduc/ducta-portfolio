@@ -3,96 +3,131 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CS Portfolio Template</title>
+    <title>Duc Minh Ta | Full-Stack Developer</title>
     <meta
       name="description"
-      content="A clean, responsive portfolio template for CS students and grads."
+      content="Portfolio of Duc Minh Ta, a computing science student and full-stack developer."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23171717'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='22' font-weight='700' fill='white'%3EDT%3C/text%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <header>
-      <div class="container" style="position: relative">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Go to top">
+          <span id="headerName">Duc Minh Ta</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
         <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
-          🌗
+          <span class="theme-toggle-icon" aria-hidden="true">◐</span>
         </button>
-        <h1 id="name">Duc Minh Ta</h1>
-        <h2 id="title">Computer Science Student </h2>
       </div>
     </header>
 
-    <main class="container">
+    <main>
       <section class="hero" id="top">
-        <img
-          id="avatar"
-          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0%' stop-color='%232563EB'/><stop offset='100%' stop-color='%2306B6D4'/></linearGradient></defs><rect width='120' height='120' rx='60' fill='url(%23g)'/><circle cx='60' cy='46' r='20' fill='%23fff' opacity='.9'/><rect x='24' y='74' width='72' height='30' rx='15' fill='%23fff' opacity='.9'/></svg>"
-          alt="Profile photo"
-        />
-        <div>
-          <p id="about-text" class="about">
-            Passionate CS student focused on full‑stack development and AI. I
-            love building useful, accessible products.
-          </p>
-          <div class="cta">
-            <a
-              id="resumeLink"
-              class="btn"
-              href="#"
-              target="_blank"
-              rel="noopener"
-              >View Resume</a
-            >
-            <a id="emailLink" class="btn secondary" href="#">Email Me</a>
-            <a
-              id="phoneLink"
-              class="btn secondary"
-              href="#"
-              style="display: none"
-              >Call Me</a
-            >
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Hi, I am</p>
+            <h1 id="name">Duc Minh <span>Ta</span></h1>
+            <p id="title" class="hero-title">CS Honours Co-op @ SFU · Full-Stack Developer</p>
+            <p id="about-text" class="about">
+              Computing Science Honours co-op student at Simon Fraser University,
+              graduating 2027.
+            </p>
+            <div class="cta">
+              <a id="resumeLink" class="btn" href="#" target="_blank" rel="noopener">
+                View Resume
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a id="emailLink" class="btn secondary" href="#">Email Me</a>
+              <a id="phoneLink" class="btn secondary" href="#" style="display: none">Call Me</a>
+            </div>
+            <ul class="social-icons" id="socialLinks" aria-label="Social links"></ul>
           </div>
-          <ul class="social-icons" id="socialLinks"></ul>
+          <div class="hero-mark" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="mark-core">DT</div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#skills" aria-label="Scroll to skills">
+          <span>Scroll</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <section id="skills" class="content-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">01 / Capabilities</p>
+            <h2>Skills</h2>
+          </div>
+          <ul class="chips reveal" id="skillsList"></ul>
         </div>
       </section>
 
-      <section id="skills">
-        <h3>Skills</h3>
-        <ul class="chips" id="skillsList"></ul>
+      <section id="projects" class="content-section project-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">02 / Selected work</p>
+            <h2>Projects</h2>
+          </div>
+          <div id="project-list" class="project-grid"></div>
+        </div>
       </section>
 
-      <section id="projects" class="project-section">
-        <h3>Projects</h3>
-        <div id="project-list"></div>
+      <section id="experience" class="content-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">03 / Journey</p>
+            <h2>Experience</h2>
+          </div>
+          <div class="stack" id="experienceList"></div>
+        </div>
       </section>
 
-      <section id="experience">
-        <h3>Experience</h3>
-        <div class="stack" id="experienceList"></div>
+      <section id="education" class="content-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">04 / Education</p>
+            <h2>Education</h2>
+          </div>
+          <div class="stack" id="educationList"></div>
+        </div>
       </section>
 
-      <section id="education">
-        <h3>Education</h3>
-        <div class="stack" id="educationList"></div>
-      </section>
-
-      <section id="contact">
-        <h3>Contact</h3>
-        <p>
-          Email:
-          <a id="email" href="mailto:your.email@example.com"
-            >your.email@example.com</a
-          >
-        </p>
-        <p id="phoneSection" style="display: none">
-          Phone:
-          <a id="phone" href="tel:+1234567890">Your Phone Number</a>
-        </p>
-        <p>
-          LinkedIn:
-          <a href="#" id="linkedin" target="_blank" rel="noopener"
-            >Your LinkedIn Profile</a
-          >
-        </p>
+      <section id="contact" class="content-section contact-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">05 / Get in touch</p>
+            <h2>Let’s build something.</h2>
+          </div>
+          <div class="contact-grid reveal">
+            <div>
+              <p class="contact-lead">Open to co-op and new graduate software roles.</p>
+              <a id="email" class="contact-link" href="mailto:dmt12@sfu.ca">dmt12@sfu.ca</a>
+            </div>
+            <div class="contact-details">
+              <p id="phoneSection" style="display: none">
+                <span>Phone</span>
+                <a id="phone" href="#">Your Phone Number</a>
+              </p>
+              <p>
+                <span>LinkedIn</span>
+                <a href="#" id="linkedin" target="_blank" rel="noopener">View profile ↗</a>
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 

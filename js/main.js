@@ -14,8 +14,16 @@ function safeHref(url) {
 }
 
 function renderHeader() {
-  $("#name").textContent = data.name || "Your Name";
+  const name = data.name || "Your Name";
+  const nameParts = name.trim().split(/\s+/);
+  const nameHeading = $("#name");
+  nameHeading.replaceChildren();
+  nameHeading.append(document.createTextNode(nameParts.slice(0, -1).join(" ") + " "));
+  const lastName = document.createElement("span");
+  lastName.textContent = nameParts.at(-1) || "";
+  nameHeading.append(lastName);
   $("#title").textContent = data.title || "";
+  $("#headerName").textContent = data.name || "Your Name";
 }
 
 function renderHero() {
@@ -292,6 +300,49 @@ function initTheme() {
   }
 }
 
+function initReveal() {
+  const items = $$(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  items.forEach((item) => observer.observe(item));
+}
+
+function initNav() {
+  const links = $$(".nav-links a");
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((link) =>
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${entry.target.id}`
+          )
+        );
+      });
+    },
+    { rootMargin: "-35% 0px -55%", threshold: 0 }
+  );
+  sections.forEach((section) => observer.observe(section));
+}
+
 function init() {
   initTheme();
   renderHeader();
@@ -301,6 +352,8 @@ function init() {
   renderExperience();
   renderEducation();
   renderContactFooter();
+  initReveal();
+  initNav();
 }
 
 if (document.readyState === "loading") {
